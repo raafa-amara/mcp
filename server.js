@@ -149,6 +149,8 @@ function buildServer() {
 // 3. L'endpoint HTTP /mcp
 const app = express();
 app.use(express.json({ limit: '50kb' }));
+app.use(express.static('public'));
+app.get('/api/inventions', (req, res) => res.json({ rooms: ROOMS, inventions }));
 app.post('/mcp', guard, async (req, res) => {
   const server = buildServer();
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
